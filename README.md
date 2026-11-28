@@ -6,7 +6,7 @@
 
 ## 在线使用（固定地址）
 
-**https://Eloran-27.github.io/star-radar/**
+**https://eloran-27.github.io/star-radar/**
 
 - GitHub Pages 托管，GitHub Actions 每 30 分钟自动采集并部署
 - 无需本机常开、无需注册账号、无需 Token
@@ -75,7 +75,7 @@ GITHUB_TOKEN=ghp_xxx npm run backfill
 
 线上版本已通过 HTTPS 提供：
 
-**https://Eloran-27.github.io/star-radar/**
+**https://eloran-27.github.io/star-radar/**
 
 - **Android（Chrome / Edge / 三星 / 小米 / OPPO / vivo 等 Chromium 内核）**：菜单 → 安装应用 / 添加到主屏幕；页面内也会出现「安装」按钮。
 - **iOS / iPadOS（Safari 16.4+）**：分享按钮 → 添加到主屏幕。已配置 `apple-touch-icon`、`black-translucent` 状态栏与安全区适配。
@@ -108,7 +108,9 @@ raw = 0.5·log10(1 + 日增×4)
 heat = raw / 全量项目最大 raw × 100
 ```
 
-## API
+## API（本地服务）
+
+线上静态版本不依赖这些接口：榜单与指标在浏览器内基于 `data.json` 计算。以下接口仅用于本地 Node 服务或二次开发：
 
 | 接口 | 说明 |
 | --- | --- |
@@ -120,37 +122,41 @@ heat = raw / 全量项目最大 raw × 100
 ## 目录结构
 
 ```text
-server/            Node HTTP 服务（零依赖）
-  index.js         静态资源 + REST API
-  collector.js     GitHub 采集、发现、历史回填、定时调度
-  scoring.js       增长指标与热度排序
-  store.js         JSON 存储（原子写入、外部变更感知）
-  categories.js    项目分类规则
-  config.js        环境配置
-web/               PWA 前端（原生 JS + CSS，无构建步骤）
-  index.html  app.js  styles.css  sw.js  manifest.webmanifest  icons/
-scripts/           种子数据与图标生成脚本
-data/db.json       项目快照数据
+web/                     PWA 静态站点（GitHub Pages 发布目录）
+  index.html  app.js  styles.css  sw.js  manifest.webmanifest  data.json
+  metrics.js             增长指标与热度排序（浏览器 / Node 共用）
+  categories.js          分类规则（浏览器 / Node 共用）
+  icons/                 PWA 图标
+scripts/
+  cloud-collect.js       GitHub Actions 采集（Actions Token）
+  seed.js  make-icons.js 种子数据 / 图标生成
+.github/workflows/
+  deploy.yml             每 30 分钟采集 + 部署 Pages
+server/                  本地 Node 服务（可选，零依赖）
+  index.js collector.js scoring.js store.js categories.js config.js
+data/db.json             本地快照源
 ```
 
 ## 验证结果
 
-已完成的自动化验收（Edge Chromium 118+，CDP 移动设备模拟）：
+已完成自动化验收（Edge Chromium，CDP 移动设备模拟 + 线上 GitHub Pages）：
 
 | 检查项 | 结果 |
 | --- | --- |
+| 线上地址 `https://eloran-27.github.io/star-radar/` | 200，100 个项目 |
 | Manifest 解析错误 / 可安装性错误（`Page.getAppManifest`、`Page.getInstallabilityErrors`） | 0 / 0 |
-| Service Worker 注册、激活并接管页面 | 通过 |
+| Service Worker 注册、激活并接管页面（子路径 scope） | 通过 |
 | 断网后重新加载（19 张卡片 + 榜单数据） | 通过 |
 | 390×844 / 320×720 移动视口横向溢出 | 无（`scrollWidth === viewport`） |
 | 筛选项（19 种语言 / 10 个分类）、周期切换、详情、关注、设置页 | 全部通过，无控制台错误 |
-| 资源体积 | 280 KB（远低于 5 MB） |
+| GitHub Actions 首次部署 | 成功（25 秒） |
+| 资源体积 | 675 KB（含 100 个项目快照，远低于 5 MB） |
 
 **实体机复测清单**（发布前建议执行一次）：iPhone Safari 添加到主屏幕并断网启动；Android Chrome 安装后验证全屏、离线与通知权限；HarmonyOS 浏览器确认「添加到桌面」入口。自动化测试无法替代实体设备验证，iOS 的安装入口依赖 Safari 分享菜单。
 
 ## 已知边界
 
 - 星标提醒在应用打开 / 前台刷新时检测，未接入服务端 Web Push（避免额外基础设施）；如需后台推送可扩展 Push API。
-- 种子数据中的逐日曲线为基于真实星数与项目年龄的建模回填，采集器运行后逐日替换为真实快照（页面「我的 → 数据状态」会标明当前来源）。
-- GitHub 匿名 API 限额较低，生产环境务必配置 `GITHUB_TOKEN`。
-- 星标历史窗口为 90 天，30 天前的增量按快照计算。
+- 线上数据由 GitHub Actions 每 30 分钟采集，快照保存在仓库 `data` 分支；GitHub 定时任务在高峰期可能延迟几分钟。
+- 种子数据中的逐日曲线为基于真实星数与项目年龄的建模回填，Actions 首次采集后逐日替换为真实快照（页面「我的 → 数据状态」会标明当前来源）。
+- 星标历史窗口为 100 天，详情页展示最近 90 天，30 天前的增量按快照计算。
