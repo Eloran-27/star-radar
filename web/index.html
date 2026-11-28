@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GitHub 新晋高星雷达 · Rising Stars Radar</title>
+  <meta name="description" content="实时追踪 GitHub 上星标快速增长的优质开源项目：24小时 / 7天 / 30天增长幅度、增长速率与趋势曲线，支持按语言与分类筛选。" />
+  <meta name="theme-color" content="#070b10" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="高星雷达" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-radar" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+      <circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".75"/>
+      <path d="M12 12 18.4 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+      <circle cx="17.2" cy="8.2" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24">
+      <path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4.5 13.2H11l-1 8.8 8.5-11.2H12z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.4 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 4 1.4 5.6 2 6.2.3.3.1.8-.3.8H4.8c-.4 0-.6-.5-.3-.8.6-.6 2-2.2 2-6.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M10 19.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-bell-on" viewBox="0 0 24 24">
+      <path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 4 1.4 5.6 2 6.2.3.3.1.8-.3.8H4.8c-.4 0-.6-.5-.3-.8.6-.6 2-2.2 2-6.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M10 19.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M6 15 12 9l6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <path d="M12 15V3m0 0L8 7m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-install" viewBox="0 0 24 24">
+      <path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1.1 1.5 1.1.9 1.6 2.4 1.1 3 .9.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.8-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.8 1 1.7 1 2.8 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 4-1.3 6.9-5.1 6.9-9.6C22 6.6 17.5 2 12 2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M4 19V5m0 14h16M7 15l3.2-4.5 3 2.4L19 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20s-7.5-4.6-7.5-9.5A4.5 4.5 0 0 1 12 7.4a4.5 4.5 0 0 1 7.5 3.1C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-person" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M4.5 20c.7-3.6 3.7-5.6 7.5-5.6s6.8 2 7.5 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><svg><use href="#i-radar"/></svg></span>
+        <span class="brand-text">
+          <strong>新晋高星雷达</strong>
+          <small>GitHub Rising Stars</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <span class="freshness" id="freshness" title="数据更新时间">
+          <i class="pulse-dot"></i><span id="freshnessText">同步中</span>
+        </span>
+        <button class="icon-btn" id="btnInstall" type="button" hidden aria-label="安装到桌面">
+          <svg><use href="#i-install"/></svg>
+        </button>
+        <button class="icon-btn" id="btnRefresh" type="button" aria-label="刷新数据">
+          <svg><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- 雷达榜 -->
+      <section class="view" id="view-radar" aria-label="飙升榜">
+        <div class="control-row">
+          <div class="segmented" id="periodSeg" role="tablist" aria-label="时间周期">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button role="tab" data-period="1d" type="button">24小时</button>
+            <button role="tab" data-period="7d" type="button" class="is-active">7天</button>
+            <button role="tab" data-period="30d" type="button">30天</button>
+          </div>
+          <button class="filter-btn" id="btnFilter" type="button">
+            <svg><use href="#i-filter"/></svg>
+            <span>筛选</span>
+            <i class="filter-count" id="filterCount" hidden></i>
+          </button>
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+
+        <div class="ticker" id="ticker" aria-label="实时增速榜"></div>
+
+        <div id="hero"></div>
+
+        <div class="list-head">
+          <h2>增长榜</h2>
+          <span class="list-sub" id="resultCount">—</span>
+        </div>
+
+        <div class="repo-list" id="repoList"></div>
+        <div class="skeleton-list" id="skeletonList">
+          <div class="sk-card"><span class="sk sk-avatar"></span><div class="sk-lines"><span class="sk sk-line w60"></span><span class="sk sk-line w40"></span></div></div>
+          <div class="sk-card"><span class="sk sk-avatar"></span><div class="sk-lines"><span class="sk sk-line w55"></span><span class="sk sk-line w35"></span></div></div>
+          <div class="sk-card"><span class="sk sk-avatar"></span><div class="sk-lines"><span class="sk sk-line w65"></span><span class="sk sk-line w45"></span></div></div>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg class="empty-icon"><use href="#i-radar"/></svg>
+          <p>没有符合条件的项目</p>
+          <button class="link-btn" id="btnResetEmpty" type="button">清空筛选条件</button>
+        </div>
+      </section>
+
+      <!-- 关注 -->
+      <section class="view" id="view-watch" hidden aria-label="我的关注">
+        <div class="page-head">
+          <h2>我的关注</h2>
+          <span class="list-sub" id="watchCount"></span>
+        </div>
+        <div class="notice-card" id="watchNotice">
+          <svg class="notice-icon"><use href="#i-bell"/></svg>
+          <div>
+            <strong>订阅星标增量提醒</strong>
+            <p>在项目卡片上点亮铃铛，当该项目新增星标达到阈值时，我们会通过系统通知提醒你。</p>
+          </div>
+        </div>
+        <div class="repo-list" id="watchList"></div>
+        <div class="empty" id="watchEmpty">
+          <svg class="empty-icon"><use href="#i-heart"/></svg>
+          <p>还没有关注的项目</p>
+          <span>回到榜单，点击铃铛即可订阅</span>
+        </div>
+      </section>
+
+      <!-- 我的 -->
+      <section class="view" id="view-more" hidden aria-label="设置">
+        <div class="page-head"><h2>设置</h2></div>
+
+        <div class="setting-card">
+          <div class="setting-row">
+            <div>
+              <strong>添加到手机桌面</strong>
+              <p>像原生 App 一样全屏启动，支持 iOS 与 Android</p>
+            </div>
+            <button class="btn-mini" id="btnInstallGuide" type="button">查看步骤</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>星标增量通知</strong>
+              <p id="notifyState">开启后可接收已关注项目的增长提醒</p>
+            </div>
+            <button class="btn-mini" id="btnNotify" type="button">开启</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>提醒阈值</strong>
+              <p>新增星标超过该值时推送通知</p>
+            </div>
+            <select id="thresholdSelect" class="mini-select" aria-label="提醒阈值">
+              <option value="20">+20</option>
+              <option value="50" selected>+50</option>
+              <option value="100">+100</option>
+              <option value="500">+500</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-card">
+          <div class="card-title">数据状态</div>
+          <dl class="meta-grid">
+            <div><dt>最近采集</dt><dd id="metaCollect">—</dd></div>
+            <div><dt>追踪项目</dt><dd id="metaTracked">—</dd></div>
+            <div><dt>数据来源</dt><dd id="metaSource">—</dd></div>
+            <div><dt>采集频率</dt><dd>≤ 2 小时</dd></div>
+            <div><dt>版本</dt><dd id="metaVersion">1.0.0</dd></div>
+            <div><dt>离线可用</dt><dd>Service Worker</dd></div>
+          </dl>
+          <button class="btn-ghost" id="btnForceRefresh" type="button">
+            <svg><use href="#i-refresh"/></svg>立即采集最新星标
+          </button>
+          <p class="setting-note" id="dataNote"></p>
+        </div>
+
+        <div class="setting-card about">
+          <div class="card-title">关于</div>
+          <p>高星雷达以 GitHub 星标增量为核心指标，结合日 / 周 / 月增长幅度、增长速率与动量加速度计算「热度指数」，帮助你在项目破圈前发现它。</p>
+          <p class="muted">数据来自 GitHub REST API，客户端为纯前端 PWA，无广告、无追踪，安装包体积 &lt; 1 MB。</p>
+          <a class="btn-ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <svg><use href="#i-github"/></svg>GitHub
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="主导航">
+      <button type="button" data-view="radar" class="is-active">
+        <svg><use href="#i-radar"/></svg><span>雷达</span>
+      </button>
+      <button type="button" data-view="watch">
+        <svg><use href="#i-heart"/></svg><span>关注</span><i class="tab-dot" id="watchDot" hidden></i>
+      </button>
+      <button type="button" data-view="more">
+        <svg><use href="#i-person"/></svg><span>我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 筛选面板 -->
+  <div class="sheet-backdrop" id="filterBackdrop" hidden></div>
+  <section class="sheet" id="filterSheet" aria-modal="true" role="dialog" aria-labelledby="filterTitle" hidden>
+    <div class="sheet-grab"></div>
+    <header class="sheet-head">
+      <h3 id="filterTitle">筛选与排序</h3>
+      <button class="icon-btn" data-close-sheet="filterSheet" type="button" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <div class="sheet-body">
+      <div class="field">
+        <label class="field-label">排序方式</label>
+        <div class="option-grid" id="sortOptions"></div>
+      </div>
+      <div class="field">
+        <label class="field-label">编程语言</label>
+        <div class="chip-wrap" id="languageOptions"></div>
+      </div>
+      <div class="field">
+        <label class="field-label">项目分类</label>
+        <div class="chip-wrap" id="categoryOptions"></div>
+      </div>
+      <div class="field">
+        <label class="field-label">最小周期增量 <span class="field-hint" id="minGrowthHint">不限</span></label>
+        <input type="range" id="minGrowth" min="0" max="2000" step="50" value="0" class="range" />
+        <div class="range-scale"><span>不限</span><span>+500</span><span>+2000</span></div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn-ghost" id="btnResetFilter" type="button">重置</button>
+        <button class="btn-primary" id="btnApplyFilter" type="button">查看结果</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安装引导 -->
+  <div class="sheet-backdrop" id="installBackdrop" hidden></div>
+  <section class="sheet" id="installSheet" aria-modal="true" role="dialog" aria-labelledby="installTitle" hidden>
+    <div class="sheet-grab"></div>
+    <header class="sheet-head">
+      <h3 id="installTitle">安装到手机桌面</h3>
+      <button class="icon-btn" data-close-sheet="installSheet" type="button" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <div class="sheet-body" id="installBody"></div>
+  </section>
+
+  <!-- 项目详情 -->
+  <section class="detail" id="detail" aria-modal="true" role="dialog" aria-labelledby="detailName" hidden>
+    <header class="detail-head">
+      <button class="icon-btn" id="btnCloseDetail" type="button" aria-label="返回"><svg style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></button>
+      <span class="detail-head-title">项目详情</span>
+      <button class="icon-btn" id="btnShare" type="button" aria-label="分享"><svg><use href="#i-share"/></svg></button>
+    </header>
+    <div class="detail-body" id="detailBody"></div>
+    <footer class="detail-foot" id="detailFoot"></footer>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:40px;text-align:center">请启用 JavaScript 以使用高星雷达。</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

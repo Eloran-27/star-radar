@@ -1,0 +1,50 @@
+{
+  "name": "GitHub 新晋高星雷达",
+  "short_name": "高星雷达",
+  "description": "实时追踪 GitHub 星标增速最快的开源项目：24小时 / 7天 / 30天增长幅度、增长速率与趋势曲线。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#070b10",
+  "theme_color": "#070b10",
+  "categories": ["developer", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "24 小时飙升榜",
+      "short_name": "24小时",
+      "url": "./?period=1d",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "本周增长榜",
+      "short_name": "7天",
+      "url": "./?period=7d",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

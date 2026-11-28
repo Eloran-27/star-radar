@@ -1,0 +1,7 @@
+.trae/
+node_modules/
+worker/
+.wrangler/
+.vscode/
+*.log
+data/*.tmp

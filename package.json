@@ -1,0 +1,19 @@
+{
+  "name": "star-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub 新晋高星雷达 — 追踪开源项目星标增速的 PWA",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "collect": "node server/collector.js --run",
+    "discover": "node server/collector.js --discover",
+    "backfill": "node server/collector.js --backfill",
+    "loop": "node server/collector.js --loop",
+    "seed": "node scripts/seed.js",
+    "icons": "node scripts/make-icons.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
