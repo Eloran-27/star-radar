@@ -1,4 +1,5 @@
 .trae/
+.trae-html-share-packages/
 node_modules/
 worker/
 .wrangler/
